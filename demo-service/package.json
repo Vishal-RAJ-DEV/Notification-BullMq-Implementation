@@ -1,0 +1,16 @@
+{
+  "name": "demo-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Producer API that queues email notification jobs with BullMQ.",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bullmq": "^5.58.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

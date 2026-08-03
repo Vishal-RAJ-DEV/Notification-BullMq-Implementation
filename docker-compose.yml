@@ -1,0 +1,30 @@
+services:
+  redis:
+    image: redis:7
+
+  demo-service:
+    image: node:20-alpine
+    container_name: demo-service
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    volumes:
+      - ./demo-service:/app
+    environment:
+      PORT: 3000
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "3001:3000"
+    depends_on:
+      - redis
+
+  notification-service:
+    image: node:20-alpine
+    container_name: notification-service
+    working_dir: /app
+    command: sh -c "npm install && npm run dev"
+    volumes:
+      - ./notification-service:/app
+    environment:
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - redis
