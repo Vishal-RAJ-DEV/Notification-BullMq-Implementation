@@ -5,7 +5,7 @@ BullMQ, Redis, and a worker consumer fit together in a production-style layout.
 
 The code is intentionally small. The folder boundaries are the lesson:
 
-- `demo-service` exposes `POST /notify` and adds email jobs to BullMQ.
+- `demo-service` exposes `POST /notify`, adds email jobs to BullMQ, and exposes `GET /notify/:jobId/status` for job tracking.
 - `notification-service` runs a BullMQ worker and sends email through Ethereal.
 - Redis is the shared backing store that decouples the producer from the worker.
 
@@ -78,6 +78,18 @@ Retries are configured when the producer adds the job:
 That means the worker can fail temporarily while the API still stays fast and
 decoupled.
 
+
+## Job Status API
+
+After creating a notification job, use the returned `jobId` to check its async status:
+
+```bash
+curl http://localhost:3001/notify/1/status
+```
+
+The status endpoint can return BullMQ states such as `waiting`, `active`, `completed`, `failed`, or `delayed`.
+
+See [JOB_STATUS_API.md](./JOB_STATUS_API.md) for the status endpoint explanation and diagrams. See [SYSTEM_FLOW.md](./SYSTEM_FLOW.md) for the complete service flow and architecture diagrams.
 ## Run Without Compose
 
 If you prefer running services manually, start Redis locally on `6379`, then:
